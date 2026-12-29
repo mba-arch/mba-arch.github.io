@@ -1,1 +1,384 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VGU | MBA Student Portal</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #FAF7F2;
+    color: #333333;
+}
+
+header {
+    background: white;
+    padding: 35px 20px;
+    text-align: center;
+    border-bottom: 1px solid #E8DED5;
+}
+
+.logo {
+    width: 240px;
+    max-width: 90%;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+header h1 {
+    color: #A63D0D;
+    margin: 0 0 12px;
+    font-size: 36px;
+}
+
+header p {
+    margin: 5px 0;
+    color: #666666;
+    font-size: 18px;
+}
+
+nav {
+    background: #A63D0D;
+    padding: 18px 6%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+main h1 {
+    color: #333333;
+}
+
+.search {
+    width: 100%;
+    padding: 17px;
+    margin: 15px 0 25px;
+    border: 1px solid #DDD3C9;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+}
+
+.search:focus {
+    outline: 2px solid #C54B12;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    color: #A63D0D;
+    margin-top: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #E8DED5;
+    border-radius: 12px;
+    padding: 30px 15px;
+    text-align: center;
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+    color: #333333;
+    transition: 0.2s;
+}
+
+.card:hover {
+    background: #FFF0E5;
+    border-color: #C54B12;
+    transform: translateY(-3px);
+}
+
+.card i {
+    display: block;
+    color: #C54B12;
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+#details {
+    margin-top: 25px;
+    border-left: 5px solid #A63D0D;
+}
+
+footer {
+    background: #963708;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+a {
+    color: #A63D0D;
+}
+
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    header p {
+        font-size: 16px;
+    }
+
+    .logo {
+        width: 200px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .card {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+
+    <img src="mba-logo.webp"
+         alt="MBA Logo"
+         class="logo">
+
+    <h1>MBA Student Portal</h1>
+
+    <p>Vietnamese-German University</p>
+
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#announcements">Announcements</a>
+    <a href="#quick-access">Quick Access</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+    <h1>Welcome, MBA Students!</h1>
+
+    <p>Your central hub for academic information, resources and student support.</p>
+
+    <input type="search"
+           class="search"
+           id="search"
+           placeholder="Search information and resources..."
+           aria-label="Search resources"
+           oninput="searchCards()">
+
+    <section class="panel" id="announcements">
+
+        <h2>
+            <i class="fa-solid fa-bullhorn"></i>
+            Latest Announcements
+        </h2>
+
+        <p>No announcements yet.</p>
+
+    </section>
+
+    <h2 id="quick-access">Quick Access</h2>
+
+    <div class="grid">
+
+        <button class="card"
+        onclick="showDetails('Academic Calendar')">
+            <i class="fa-regular fa-calendar-days"></i>
+            Academic Calendar
+        </button>
+
+        <button class="card"
+        onclick="showDetails('Curriculum &amp; Orientation')">
+            <i class="fa-solid fa-book-open"></i>
+            Curriculum &amp; Orientation
+        </button>
+
+        <button class="card"
+        onclick="showDetails('Forms &amp; Guidelines')">
+            <i class="fa-solid fa-file-arrow-down"></i>
+            Forms &amp; Guidelines
+        </button>
+
+        <button class="card"
+        onclick="showDetails('International Exchange')">
+            <i class="fa-solid fa-globe"></i>
+            International Exchange
+        </button>
+
+        <button class="card"
+        onclick="showDetails('Master Thesis')">
+            <i class="fa-solid fa-graduation-cap"></i>
+            Master Thesis
+        </button>
+
+        <button class="card"
+        onclick="showDetails('Opportunities')">
+            <i class="fa-solid fa-briefcase"></i>
+            Opportunities
+        </button>
+
+        <button class="card"
+        onclick="showDetails('Scholarship')">
+            <i class="fa-solid fa-award"></i>
+            Scholarship
+        </button>
+
+        <button class="card"
+        onclick="showDetails('VGU Library')">
+            <i class="fa-solid fa-book"></i>
+            VGU Library
+        </button>
+
+        <button class="card"
+        onclick="showDetails('FAQ')">
+            <i class="fa-solid fa-circle-question"></i>
+            FAQ
+        </button>
+
+    </div>
+
+    <p id="no-results" hidden>
+        No matching resources found.
+    </p>
+
+    <section class="panel" id="details" hidden>
+        <h2 id="detail-title"></h2>
+        <p id="detail-content"></p>
+    </section>
+
+    <section class="panel" id="contact"
+    style="margin-top:25px">
+
+        <h2>
+            <i class="fa-solid fa-envelope"></i>
+            Need Assistance?
+        </h2>
+
+        <p>Contact MBA Program Coordination.</p>
+
+        <a href="https://vgu.edu.vn/"
+           target="_blank"
+           rel="noopener">
+            Visit VGU Website
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Master of Business Administration</p>
+    <p>Vietnamese-German University</p>
+    <p>MBA Student Portal</p>
+</footer>
+
+<script>
+
+function showDetails(title) {
+
+    document.getElementById("details").hidden = false;
+
+    document.getElementById("detail-title").textContent = title;
+
+    document.getElementById("detail-content").textContent =
+    "Information and resources will be updated soon.";
+
+    document.getElementById("details").scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto" : "smooth"
+    });
+
+}
+
+function searchCards() {
+
+    const query = document.getElementById("search")
+        .value.toLowerCase().trim();
+
+    let count = 0;
+
+    document.querySelectorAll(".card").forEach(card => {
+
+        const match = card.textContent
+            .toLowerCase().includes(query);
+
+        card.style.display = match ? "" : "none";
+
+        if (match) count++;
+
+    });
+
+    document.getElementById("no-results").hidden = count > 0;
+
+}
+
+</script>
+
+</body>
+</html>
