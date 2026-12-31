@@ -1,1 +1,470 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Calendar | MBA Student Portal</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #FAF7F2;
+    color: #333333;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+h1 {
+    color: #A63D0D;
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+h2 {
+    color: #A63D0D;
+    font-size: 24px;
+}
+
+.subtitle {
+    color: #555555;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.back-home {
+    display: inline-block;
+    color: #A63D0D;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.panel h2 {
+    margin: 0 0 8px;
+}
+
+.semester-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 15px 0 10px;
+}
+
+.semester-info {
+    background: #FAF7F2;
+    border-radius: 9px;
+    padding: 15px 17px;
+}
+
+.semester-info h3 {
+    color: #A63D0D;
+    font-size: 18px;
+    margin: 0 0 4px;
+}
+
+.semester-info p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.note {
+    font-size: 15px;
+    color: #777777;
+    font-style: italic;
+    margin: 10px 0;
+}
+
+.calendar-links {
+    margin: 8px 0 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+a {
+    color: #A63D0D;
+}
+
+.calendar-links a {
+    margin-left: 10px;
+}
+
+.year {
+    background: white;
+    border: 1px solid #E8DED5;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "\f078";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 14px;
+    color: #888888;
+    margin-left: auto;
+}
+
+details[open] > summary::after {
+    content: "\f077";
+}
+
+.year > summary {
+    padding: 22px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #A63D0D;
+}
+
+.year-content {
+    padding: 5px 22px 22px;
+}
+
+.semester {
+    border: 1px solid #E8DED5;
+    border-radius: 10px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.semester > summary {
+    background: #FAF7F2;
+    padding: 17px 20px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.semester > summary i {
+    color: #A63D0D;
+}
+
+.timetable-list {
+    padding: 15px 20px;
+}
+
+.timetable-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #E8DED5;
+}
+
+.timetable-item:last-child {
+    border-bottom: none;
+}
+
+.timetable-item i {
+    color: #C54B12;
+    font-size: 20px;
+}
+
+.timetable-item a {
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.timetable-item a:hover {
+    text-decoration: underline;
+}
+
+.placeholder {
+    color: #777777;
+    font-style: italic;
+    margin: 5px 0;
+}
+
+footer {
+    background: #963708;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+footer p {
+    margin: 3px 0;
+}
+
+@media (max-width: 700px) {
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .semester-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .year > summary {
+        font-size: 20px;
+        padding: 18px;
+    }
+
+    .year-content {
+        padding: 0 12px 12px;
+    }
+
+    .semester > summary {
+        font-size: 17px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+    <a href="index.html" class="back-home">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+    </a>
+
+    <h1>Academic Calendar</h1>
+
+    <p class="subtitle">
+        Academic calendars and semester timetables for MBA students.
+    </p>
+
+
+    <!-- ===================================== -->
+    <!-- ACADEMIC YEAR STRUCTURE               -->
+    <!-- ===================================== -->
+
+    <section class="panel">
+
+        <h2>
+            <i class="fa-solid fa-calendar-days"></i>
+            Academic Year Structure
+        </h2>
+
+        <p>
+            One academic year consists of two semesters:
+        </p>
+
+        <div class="semester-grid">
+
+            <div class="semester-info">
+
+                <h3>
+                    <i class="fa-solid fa-snowflake"></i>
+                    Winter Semester (WS)
+                </h3>
+
+                <p>01 September – 28 February</p>
+
+            </div>
+
+            <div class="semester-info">
+
+                <h3>
+                    <i class="fa-solid fa-sun"></i>
+                    Summer Semester (SS)
+                </h3>
+
+                <p>01 March – 31 August</p>
+
+            </div>
+
+        </div>
+
+        <p class="note">
+            The above dates are for reference only and are subject to change.
+        </p>
+
+        <p class="calendar-links">
+
+            Current Academic Calendar:
+
+            <a href="https://vgu.edu.vn/vi/academic-calendar-of-vgu"
+               target="_blank"
+               rel="noopener noreferrer">
+                VGU
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+
+        </p>
+
+    </section>
+
+
+    <!-- ===================================== -->
+    <!-- MBA SEMESTER TIMETABLES               -->
+    <!-- ===================================== -->
+
+    <h2>MBA Semester Timetables</h2>
+
+
+    <!-- ===================================== -->
+    <!-- ACADEMIC YEAR 2026–2027                -->
+    <!-- ===================================== -->
+
+    <details class="year" open>
+
+        <summary>
+            <i class="fa-solid fa-calendar-days"></i>
+            Academic Year 2026–2027
+        </summary>
+
+        <div class="year-content">
+
+
+            <!-- WINTER SEMESTER 2026–2027 -->
+
+            <details class="semester">
+
+                <summary>
+                    <i class="fa-solid fa-snowflake"></i>
+                    Winter Semester
+                </summary>
+
+                <div class="timetable-list">
+
+                    <p class="placeholder">
+                        Timetables will be updated soon.
+                    </p>
+
+                </div>
+
+            </details>
+
+
+            <!-- SUMMER SEMESTER 2026–2027 -->
+
+            <details class="semester">
+
+                <summary>
+                    <i class="fa-solid fa-sun"></i>
+                    Summer Semester
+                </summary>
+
+                <div class="timetable-list">
+
+                    <p class="placeholder">
+                        Timetables will be updated soon.
+                    </p>
+
+                </div>
+
+            </details>
+
+        </div>
+
+    </details>
+
+
+    <!-- ===================================== -->
+    <!-- ACADEMIC YEAR 2027–2028                -->
+    <!-- ===================================== -->
+
+    <details class="year">
+
+        <summary>
+            <i class="fa-solid fa-calendar-days"></i>
+            Academic Year 2027–2028
+        </summary>
+
+        <div class="year-content">
+
+
+            <!-- WINTER SEMESTER 2027–2028 -->
+
+            <details class="semester">
+
+                <summary>
+                    <i class="fa-solid fa-snowflake"></i>
+                    Winter Semester
+                </summary>
+
+                <div class="timetable-list">
+
+                    <p class="placeholder">
+                        Timetables will be updated soon.
+                    </p>
+
+                </div>
+
+            </details>
+
+
+            <!-- SUMMER SEMESTER 2027–2028 -->
+
+            <details class="semester">
+
+                <summary>
+                    <i class="fa-solid fa-sun"></i>
+                    Summer Semester
+                </summary>
+
+                <div class="timetable-list">
+
+                    <p class="placeholder">
+                        Timetables will be updated soon.
+                    </p>
+
+                </div>
+
+            </details>
+
+        </div>
+
+    </details>
+
+</main>
+
+<footer>
+
+    <p>Master of Business Administration</p>
+    <p>Vietnamese-German University</p>
+    <p>MBA Student Portal</p>
+
+</footer>
+
+</body>
+</html>
