@@ -27,22 +27,35 @@ body {
 header {
     background: white;
     padding: 35px 20px;
+    min-height: 185px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     border-bottom: 1px solid #E8DED5;
 }
 
 .logo {
-    width: 240px;
-    max-width: 90%;
+    position: absolute;
+    left: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 150px;
     height: auto;
     object-fit: contain;
-    margin-bottom: 15px;
+}
+
+.header-text {
+    text-align: center;
+    max-width: calc(100% - 340px);
 }
 
 header h1 {
     color: #A63D0D;
     margin: 0 0 12px;
     font-size: 36px;
+    font-weight: bold;
 }
 
 header p {
@@ -153,7 +166,28 @@ a {
     color: #A63D0D;
 }
 
+@media (max-width: 850px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 25px 20px;
+    }
+
+    .logo {
+        position: static;
+        transform: none;
+        width: 130px;
+    }
+
+    .header-text {
+        max-width: 100%;
+    }
+
+}
+
 @media (max-width: 700px) {
+
     .grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -166,14 +200,11 @@ a {
         font-size: 16px;
     }
 
-    .logo {
-        width: 200px;
-    }
-
     nav {
         justify-content: center;
         gap: 15px;
     }
+
 }
 
 @media (max-width: 380px) {
@@ -202,13 +233,17 @@ a {
 
 <header id="home">
 
-    <img src="mba-logo.webp.png"
+    <img src="./mba-logo.webp.png"
          alt="MBA Logo"
          class="logo">
 
-    <h1>MBA Student Portal</h1>
+    <div class="header-text">
 
-    <p>Vietnamese-German University</p>
+        <h1>MBA Student Portal</h1>
+
+        <p>Vietnamese-German University</p>
+
+    </div>
 
 </header>
 
